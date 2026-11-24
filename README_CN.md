@@ -71,7 +71,9 @@ cd surge-conf
 
 Anthropic 的 IP 兜底规则位于 `rules/ai/ai.conf`：`IP-CIDR,160.79.104.0/21,no-resolve`、`IP-CIDR6,2607:6bc0::/32,no-resolve` 和 `IP-ASN,399358,no-resolve`，均使用 AI 策略。IP 规则放在本地 AI 区块末尾；同步时将整个区块追加到上游域名规则之后。按 [Surge IP 规则手册](https://manual.nssurge.com/rules/ip.html)，`no-resolve` 会跳过尚未解析的域名请求，不会为匹配主动触发 DNS；目标为 IP 或已有解析结果时仍可匹配。ASN 匹配使用 Surge 随应用更新的内置 ASN 数据库；不支持 ASN 的客户端可仅使用两条 CIDR 规则。
 
-Apple Intelligence 的域名规则位于 `rules/ai/apple-intelligence.conf`，使用独立的 `Apple-AI` 策略组。配置依次加载 `private-direct.conf`、Apple-AI、内置 SYSTEM，使定制直连和 Apple Intelligence 优先于系统默认规则。三条精确直连规则（`cloud.oracle.com`、`e0jd6o67-xlcsnh92.bliibili.top`、`push.pilix.app`）保存在 `private-direct.conf`；`l5okyats-2lruf01f.biliblili.uk` 通过 `private-emby.conf` 使用 Emby 策略。`apple.com`、`apple-dns.net` 等宽泛后缀仍用于其他域名，不应为了消除具体域名的覆盖关系而删除。
+Apple Intelligence 的域名规则位于 `rules/ai/apple-intelligence.conf`，使用独立的 `Apple-AI` 策略组。配置依次加载 `private-direct.conf`、Apple-AI、内置 SYSTEM，使定制直连和 Apple Intelligence 优先于系统默认规则。Siri 核心语音网关 `guzzoni.apple.com`、`siri.apple.com`、`smoot.apple.com`（含子域名）及精确域名 `dejavu.apple.com`、`sequoia.apple.com` 在 `private-direct.conf` 中强制 DIRECT；`seed.siri.apple.com` 和 `seed-sequoia.siri.apple.com` 也由该直连后缀覆盖，不再走 Apple-AI。`surge.conf` 的 `skip-proxy` 已合并 `guzzoni.apple.com`，`always-real-ip` 已合并指定的 Siri、Smoot、Push 网关。PCC 的 `app.apple.com` 后缀覆盖 `ss-cleanup-proxy-prod.us-east-1m.app.apple.com`，相关中继、issuer、ropes 和 mask 网关继续走 Apple-AI。原有三条精确直连规则（`cloud.oracle.com`、`e0jd6o67-xlcsnh92.bliibili.top`、`push.pilix.app`）保留；`l5okyats-2lruf01f.biliblili.uk` 通过 `private-emby.conf` 使用 Emby 策略。`apple.com`、`apple-dns.net` 等宽泛后缀仍用于其他域名，不应为了消除具体域名的覆盖关系而删除。
+
+通用 AI 合并沿用已有的 `openai`、`claude`、`alkalimakersuite-pa.clients6.google.com` 关键词及 Google AI 后缀规则，不重复添加已覆盖项；新增的 Lens、Gemini 静态资源、LiveKit 和 OpenAI 资源域名放在本地 AI 保留区。通用 Proxy 中五条重复的 LiveKit / OpenAI 资源规则已移除，同步后由去重流程继续清理。规则集使用引用处的 `AI` / `Apple-AI` 策略，不保留 `{{{Policy}}}` 模板占位符。
 
 配置中刻意不设置 `tun-included-routes`：按 [Surge 手册](https://manual.nssurge.com/profile/general.html)，VIF 默认已是默认路由，该参数只用于额外声明更小的路由；在其中写入内网网段会导致系统问题。只要该键出现（包括出现在模块中），Surge 就会告警。
 
