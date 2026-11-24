@@ -83,6 +83,8 @@ Google 分流维护在 `rules/private/private-google.conf`：通过明确的 `DO
 
 `github.com`、`githubusercontent.com` 及其子域名统一由 `rules/private/private-us.conf` 中对应的 `DOMAIN-SUFFIX` 规则分流至 US，`global.conf` 不再保留相同后缀规则。该 US 规则也覆盖 `api.github.com`，替代其原有 AI 分流；后续同步会通过去重移除上游重新带入的条目。
 
+`signin.aws`、`aws.com` 及其子域名通过 `rules/private/private-us.conf` 分流至 US；`global.conf` 中重复的 `aws.com` 后缀规则已移除，后续同步会按规则顺序去重。
+
 `modules/utility/appleCertBlock.sgmodule` 会拦截证书状态检查端点，并通过 `[MITM] hostname = %APPEND%` 添加主机名；启用后会削弱证书吊销状态检查，仅在了解风险时使用。
 
 ## 查询分流规则
