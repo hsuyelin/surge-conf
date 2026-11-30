@@ -87,6 +87,8 @@ Google 分流维护在 `rules/private/private-google.conf`：通过明确的 `DO
 
 `signin.aws`、`aws.com` 及其子域名通过 `rules/private/private-us.conf` 分流至 US；`global.conf` 中重复的 `aws.com` 后缀规则已移除，后续同步会按规则顺序去重。
 
+`tv.apple.com` 及其子域名放在 `rules/private/private-streaming.conf`，以 Streaming 策略加载，优先于 SYSTEM 和 Apple 通用规则；其他 Apple 服务和通用 Streaming 规则集的匹配顺序不变。`167.17.76.117` 通过 `rules/private/private-us.conf` 的单地址 `/32,no-resolve` 规则使用 US，不扩大到相邻 IP，也不为未解析的域名主动触发 DNS。
+
 `modules/utility/appleCertBlock.sgmodule` 会拦截证书状态检查端点，并通过 `[MITM] hostname = %APPEND%` 添加主机名；启用后会削弱证书吊销状态检查，仅在了解风险时使用。
 
 ## 查询分流规则

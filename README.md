@@ -85,6 +85,8 @@ Google routing lives in `rules/private/private-google.conf`: explicit `DOMAIN-SU
 
 `github.com`, `githubusercontent.com` and their subdomains use dedicated `DOMAIN-SUFFIX` rules in `rules/private/private-us.conf` (US), with no duplicate suffixes in `global.conf`. This US override also covers `api.github.com`, replacing its former AI route; normalization removes upstream copies after each sync.
 
+`tv.apple.com` and its subdomains use `rules/private/private-streaming.conf`, loaded with the Streaming policy before SYSTEM and generic Apple rules; other Apple services and the general Streaming sets keep their existing routing order. `167.17.76.117` uses US via a single-address `/32,no-resolve` rule in `rules/private/private-us.conf`, without including neighboring IPs or triggering DNS for unresolved hostnames.
+
 `modules/utility/appleCertBlock.sgmodule` blocks certificate status-check endpoints and appends hosts with `[MITM] hostname = %APPEND%`. Enabling it weakens certificate revocation checks; use only when the risk is understood.
 
 ## Inspect local routing rules
