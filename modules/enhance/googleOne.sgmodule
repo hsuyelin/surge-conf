@@ -1,0 +1,9 @@
+#!name=Google One AI 响应替换
+#!desc=仅将 one.google.com/ai? 响应正文中的 g1.ios.20tb.m.v2 替换为 com.google.GoogleMobile.30tb.m。需启用 MITM 并信任 Surge CA 证书；不改变分流策略或服务端订阅权益。
+#!requirement=CORE_VERSION>=20
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com

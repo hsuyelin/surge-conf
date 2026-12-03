@@ -89,6 +89,8 @@ Google routing lives in `rules/private/private-google.conf`: explicit `DOMAIN-SU
 
 `modules/utility/appleCertBlock.sgmodule` blocks certificate status-check endpoints and appends hosts with `[MITM] hostname = %APPEND%`. Enabling it weakens certificate revocation checks; use only when the risk is understood.
 
+`modules/enhance/googleOne.sgmodule` replaces `g1.ios.20tb.m.v2` with `com.google.GoogleMobile.30tb.m` only in responses to `https://one.google.com/ai?...`. Install it separately in Surge Modules using its [raw URL](https://raw.githubusercontent.com/hsuyelin/surge-conf/main/modules/enhance/googleOne.sgmodule), then enable it and MITM with a trusted Surge CA certificate. Requires Surge iOS 5.10.0+ / Mac 5.6.0+ (Core 20+). The module appends only `one.google.com` to the MITM host list, leaves routing unchanged, and does not change server-side subscription entitlements. Body Rewrite requires UTF-8 text and skips responses over 1 MB on iOS / 10 MB on macOS. This local module is not overwritten by upstream module sync.
+
 ## Inspect local routing rules
 
 ```bash

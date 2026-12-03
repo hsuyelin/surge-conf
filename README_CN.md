@@ -91,6 +91,8 @@ Google 分流维护在 `rules/private/private-google.conf`：通过明确的 `DO
 
 `modules/utility/appleCertBlock.sgmodule` 会拦截证书状态检查端点，并通过 `[MITM] hostname = %APPEND%` 添加主机名；启用后会削弱证书吊销状态检查，仅在了解风险时使用。
 
+`modules/enhance/googleOne.sgmodule` 仅在 `https://one.google.com/ai?...` 的响应正文中，将 `g1.ios.20tb.m.v2` 替换为 `com.google.GoogleMobile.30tb.m`。在 Surge 模块中通过 [raw URL](https://raw.githubusercontent.com/hsuyelin/surge-conf/main/modules/enhance/googleOne.sgmodule) 单独安装并启用，同时开启 MITM 并信任 Surge CA 证书。要求 Surge iOS 5.10.0+ / Mac 5.6.0+（Core 20+）。模块只向解密列表追加 `one.google.com`，不改变分流策略，也不改变服务端订阅权益。正文须为 UTF-8 文本；超过 iOS 1 MB / macOS 10 MB 的响应会跳过修改。此本地模块不会被上游模块同步覆盖。
+
 ## 查询分流规则
 
 ```bash
